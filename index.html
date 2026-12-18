@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Amit Kumar Patnaik | Developer Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f1e9; --surface: #fffdf7; --ink: #182c29; --muted: #50635e;
+      --line: #d5dbd1; --accent: #176b58; --soft: #e3eee5; --button: #185e50;
+      --button-ink: #fff; --art: #dce9da; --art-line: #8eaf98;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #14201e; --surface: #1c2d29; --ink: #eff5e9; --muted: #b3c7bc;
+      --line: #40574d; --accent: #91d8b4; --soft: #29463a; --button: #a6e0bc;
+      --button-ink: #14291e; --art: #294639; --art-line: #547a60;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .shell { width: min(100% - 40px, 920px); margin: 0 auto; padding: 32px 0 48px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+    .brand, .eyebrow, .number { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .brand { color: var(--accent); }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .theme { border: 1px solid var(--line); color: var(--ink); background: var(--surface); border-radius: 30px; padding: 9px 15px; display: flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; }
+    .card { border: 1px solid var(--line); border-radius: 24px; background: var(--surface); overflow: hidden; box-shadow: 0 18px 48px #12251b12; }
+    .banner { position: relative; height: 180px; background: var(--art); overflow: hidden; border-bottom: 1px solid var(--line); }
+    .banner svg { width: 100%; height: 100%; display: block; }
+    .content { padding: 0 38px 38px; }
+    .avatar { position: relative; margin-top: -42px; width: 84px; height: 84px; border-radius: 22px; border: 5px solid var(--surface); background: var(--button); color: var(--button-ink); display: grid; place-items: center; font-family: Georgia, serif; font-size: 1.8rem; font-weight: bold; }
+    .eyebrow { color: var(--accent); margin: 23px 0 8px; }
+    h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.1rem, 5.5vw, 3.8rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; margin: 0; }
+    .role { font-size: 1.12rem; font-weight: 600; margin: 9px 0 15px; }
+    .bio { max-width: 630px; color: var(--muted); line-height: 1.65; margin: 0; }
+    .details { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 23px; }
+    h2 { font-size: 1rem; margin: 0 0 14px; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .skills li { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-weight: 600; font-size: .92rem; }
+    .number { display: block; color: var(--accent); margin-bottom: 5px; font-size: .65rem; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .copy { background: var(--button); color: var(--button-ink); border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 650; }
+    .project-list { display: grid; gap: 10px; }
+    .project { border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+    .project summary { cursor: pointer; padding: 14px 16px; font-weight: 600; }
+    .project summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .project p { color: var(--muted); line-height: 1.6; margin: 0; padding: 0 16px 15px; }
+    .profile-link { color: var(--accent); font-weight: 600; text-underline-offset: 3px; padding: 8px 4px; }
+    .journey { display: grid; gap: 16px; }
+    .entry { border-left: 3px solid var(--art-line); padding: 2px 0 2px 16px; }
+    .entry .number { margin-bottom: 4px; }
+    .entry h3 { margin: 0 0 4px; font-size: 1rem; }
+    .entry p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .interests { display: flex; flex-wrap: wrap; gap: 8px; }
+    .interest { background: var(--soft); border: 1px solid var(--line); border-radius: 20px; padding: 7px 13px; font-size: .88rem; }
+    #status { color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+    footer { margin-top: 18px; color: var(--muted); font-size: .78rem; text-align: center; }
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 24px, 920px); padding-top: 18px; }
+      .top { margin-bottom: 16px; }
+      .banner { height: 125px; }
+      .content { padding: 0 20px 24px; }
+      .skills { grid-template-columns: 1fr; }
+      .skills li { padding: 10px 12px; }
+      .number { display: inline; margin-right: 9px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: background-color .18s, color .18s, transform .18s; }
+      button:active { transform: translateY(1px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <span class="brand">Developer profile</span>
+      <button class="theme" id="theme" type="button" aria-pressed="false">Dark mode</button>
+    </header>
+    <article class="card" aria-labelledby="name">
+      <div class="banner" aria-hidden="true">
+        <svg viewBox="0 0 920 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="var(--art-line)" stroke-width="1.3" opacity=".85">
+            <path d="M-40 148 Q130 15 300 105 T650 74 T970 36"/>
+            <path d="M-40 160 Q130 27 300 117 T650 86 T970 48"/>
+            <path d="M-40 172 Q130 39 300 129 T650 98 T970 60"/>
+            <path d="M-40 184 Q130 51 300 141 T650 110 T970 72"/>
+            <path d="M-40 196 Q130 63 300 153 T650 122 T970 84"/>
+            <path d="M-40 208 Q130 75 300 165 T650 134 T970 96"/>
+            <path d="M-40 220 Q130 87 300 177 T650 146 T970 108"/>
+          </g>
+        </svg>
+      </div>
+      <div class="content">
+        <div class="avatar" aria-hidden="true">AP</div>
+        <p class="eyebrow">Professional profile</p>
+        <h1 id="name">Amit Kumar Patnaik</h1>
+        <p class="role">AI Developer · Tech &amp; Operations</p>
+        <p class="bio">An electronics and telecommunication engineering student interested in building practical software, AI-assisted products and tools for everyday operations.</p>
+        <section class="details" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <ul class="skills">
+            <li><span class="number">01</span>Python</li>
+            <li><span class="number">02</span>Prompt Engineering</li>
+            <li><span class="number">03</span>Data Analysis</li>
+          </ul>
+        </section>
+        <section class="details" aria-labelledby="journey-title">
+          <h2 id="journey-title">Experience &amp; education</h2>
+          <div class="journey">
+            <div class="entry">
+              <span class="number">Jul – Sep 2026</span>
+              <h3>Lead Product Developer, AI &amp; SaaS</h3>
+              <p>VENSHA Techsoft · Helped build an AI warehouse digital twin platform around everyday warehouse workflows.</p>
+            </div>
+            <div class="entry">
+              <span class="number">Operations experience</span>
+              <h3>Back Office Operations Manager</h3>
+              <p>Translogic Solutions · Coordinated fleet records, dispatch tracking and internal operations.</p>
+            </div>
+            <div class="entry">
+              <span class="number">2022 – Present</span>
+              <h3>B.E. Electronics &amp; Telecommunication</h3>
+              <p>Dayananda Sagar College of Engineering, Bengaluru</p>
+            </div>
+          </div>
+        </section>
+        <section class="details" aria-labelledby="projects-title">
+          <h2 id="projects-title">Selected projects</h2>
+          <div class="project-list">
+            <details class="project">
+              <summary>BETDOC · Sports Analytics</summary>
+              <p>A personal research tool that uses match statistics, team form and past trends to rank sports forecasts. Built with Python and refined through updates to its scoring rules and interface.</p>
+            </details>
+            <details class="project">
+              <summary>Satellite Link Budget Estimation</summary>
+              <p>A final-year engineering project modeling satellite link budgets, atmospheric effects and fade margins using Python analysis and AI/ML estimation techniques.</p>
+            </details>
+          </div>
+        </section>
+        <section class="details" aria-labelledby="beyond-title">
+          <h2 id="beyond-title">Beyond the keyboard</h2>
+          <div class="interests">
+            <span class="interest">State-level football</span>
+            <span class="interest">Badminton</span>
+            <span class="interest">English · Hindi · Odia · Marathi</span>
+            <span class="interest">6G for a Connected Future certification</span>
+          </div>
+        </section>
+        <div class="actions">
+          <button class="copy" id="copy" type="button">Copy email</button>
+          <a class="profile-link" href="https://github.com/amitpatnaik1005-hub" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+          <span id="status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </article>
+    <footer>Personal profile · Built with HTML, CSS &amp; JavaScript</footer>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme');
+    function setTheme(theme) {
+      const dark = theme === 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      themeButton.textContent = dark ? 'Light mode' : 'Dark mode';
+      themeButton.setAttribute('aria-pressed', String(dark));
+    }
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) {}
+    setTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeButton.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try { localStorage.setItem('profile-theme', next); } catch (_) {}
+    });
+    document.getElementById('copy').addEventListener('click', async () => {
+      const email = 'aakp1005@gmail.com';
+      const status = document.getElementById('status');
+      try {
+        await navigator.clipboard.writeText(email);
+        status.textContent = 'Email copied.';
+      } catch (_) {
+        status.textContent = 'Email: ' + email;
+      }
+    });
+  </script>
+</body>
+</html>
